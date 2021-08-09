@@ -77,6 +77,74 @@
 
 * Webサーバ(公開コンテンツ)
     * リポジトリは[histudy/site](https://github.com/histudy/site)
+    * コンテンツは[Hexo](https://hexo.io)(静的サイトジェネレータ)で生成
+        * ローカルで生成テスト等実施の場合はnodejsのインストールが必要
+    * デプロイはCicleCIを使って実施
+        * siteリポジトリのmasterにpushがあるとCIが回る
+        * rsyncでサーバのドキュメントルートに配置
+    * 各コンテンツはsource配下にmarkdownで作成
 
 ---
 ## 新規環境
+* 全体構成
+    * リポジトリは[histudy/infra](https://github.com/histudy/infra)を利用
+    * サーバ基盤としてさくらのクラウドを利用
+    * TerraFormによるリソース管理
+        * TerraForm Cloudからプロビジョニングを実施
+        * usacloudプラグインを利用してさくらのクラウドを利用
+    * 管理対象
+        * 公開用Webサーバ
+        * Redmineサーバ
+        * DNSレコード
+            * Webサーバ(www.histudy.jp/histudy.jp)
+            * Redmineサーバ(redmine.histudy.jp)
+
+* 公開用Webサーバ
+    * 基本は現状構成を利用
+    * 既知の問題
+        * dehydratedでLet's EncryptのSSL発行がうまく行かない
+            * おそらくlexiconのドメイン登録時にFQDN指定が誤っている
+
+* 公開用Webサーバ(コンテンツ部)
+    * 基本は現状構成を利用
+    * 既知の問題
+        * npmパッケージ群のアップデートが対処できていない
+            * GithubのBotからプルリクが出てる
+        * コンテンツが2019くらいで止まってる
+            * HackMD自体は更新できているのでmarkdown落として来て記事化する流れのFixが必要
+
+* Redmineサーバ
+    * 現状、wateさんの個人サーバなのでデータ移行が必要
+    * リポジトリはinfra/serverに追加
+    * `Debian GNU/Linux 10`ベースで構築
+    * 構築はansibleの各種ロールで実施
+        * 汎用設定[ansible-role-common](https://github.com/histudy/ansible-role-common)
+        * Ruby[ansible-role-ruby](https://github.com/histudy/ansible-role-ruby)
+        * MariaDB[ansible-role-mariadb](https://github.com/histudy/ansible-role-mariadb)
+        * Redmine[ansible-role-redmine](https://github.com/histudy/ansible-role-redmine)
+
+---
+## 更改作業
+* 新規環境のTerraForm構成作成(histudy/infraの新規ブランチで対応？)
+    * Redmineサーバの構成をTerrafromに追加
+        * HWの登録データ
+        * DNSのレコード追加(Aレコード)
+        * 要対応項目
+            * 既存サーバのDBデータ抽出、導入の手順、タイミングの調整
+            * 必要リソース量の確認(CPU/Mem/Disk)
+            * `histudy/infra`にRedmineサーバ用の項目を追加
+                * Webとの分離をどうするか、web,redmineを別YAMLに分けるか決める
+
+* 既存Webサーバの問題対応
+    * 基盤部分
+        * DehydratedのSSL発行問題修正
+    * コンテンツ部分
+        * npmパッケージ群のアップデート
+        * HackMDコンテンツの取得、格納、生成確認
+
+---
+## 更改後の新機能追加
+* ログ管理
+    * Grafana Lokiなどでログデータの収集、アラート
+* 機密情報管理
+    * ansible-valutサーバ
