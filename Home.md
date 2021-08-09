@@ -132,8 +132,9 @@
         * 要対応項目
             * 既存サーバのDBデータ抽出、導入の手順、タイミングの調整
             * 必要リソース量の確認(CPU/Mem/Disk)
-            * `histudy/infra`にRedmineサーバ用の項目を追加
-                * Webとの分離をどうするか、web,redmineを別YAMLに分けるか決める
+    * Redmineサーバの基盤部分構成
+        * `histudy/infra`にRedmineサーバ用の項目を追加
+            * Webとの分離をどうするか、web,redmineを別YAMLに分けるか決める
 
 * 既存Webサーバの問題対応
     * 基盤部分
