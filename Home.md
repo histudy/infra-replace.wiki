@@ -4,7 +4,7 @@
 * 全体構成
     * リポジトリは[histudy/infra](https://github.com/histudy/infra)
     * サーバ基盤としてさくらのクラウドを利用
-        * ただしRedmineとしてはwateさんの個人サーバ
+        * ただしRedmineはwateさんの個人サーバを利用中
     * TerraFormによるリソース管理
         * TerraForm Cloudからプロビジョニングを実施
         * usacloudプラグインを利用してさくらのクラウドを利用
