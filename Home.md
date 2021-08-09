@@ -28,8 +28,8 @@
             * etckeeper
             * fail2ban
         * 攻撃対応
-            * sshのログイン制限
-                * ufwによるssh
+            * sshのポート開放
+                * ufwでsshをallow
             * 管理ユーザのsudo管理
         * パッケージを最新版優先とする
             * backportsリポジトリの追加
