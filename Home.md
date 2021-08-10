@@ -138,14 +138,14 @@
 
 * 既存Webサーバの問題対応
     * 基盤部分
-        * DehydratedのSSL発行問題修正
+        * [Dehydrated](https://github.com/dehydrated-io/dehydrated)のSSL発行問題修正
     * コンテンツ部分
         * npmパッケージ群のアップデート
-        * HackMDコンテンツの取得、格納、生成確認
+        * [HackMD](https://hackmd.io/)コンテンツの取得、格納、生成確認
 
 ---
 ## 更改後の新機能追加
 * ログ管理
-    * Grafana Lokiなどでログデータの収集、アラート
+    * [Grafana Loki](https://grafana.com/oss/loki/)などでログデータの収集、アラート
 * 機密情報管理
     * [valut](https://www.lac.co.jp/solution_product/vault.html)サーバ
