@@ -148,4 +148,4 @@
 * ログ管理
     * Grafana Lokiなどでログデータの収集、アラート
 * 機密情報管理
-    * ansible-valutサーバ
+    * [valut](https://www.lac.co.jp/solution_product/vault.html)サーバ
